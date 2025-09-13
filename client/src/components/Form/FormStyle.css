@@ -1,0 +1,63 @@
+/* Outer form container */
+.form {
+  background-color: #fff;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  width: 320px;
+  margin: 0 auto;
+}
+
+/* Heading */
+.form h1 {
+  font-size: 22px;
+  color: #d61f69;
+  margin-bottom: 20px;
+  font-weight: bold;
+  text-align: left;
+}
+
+/* Each input field block */
+.field {
+  margin-bottom: 15px;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+/* Labels */
+.field label {
+  margin-bottom: 6px;
+  font-weight: 500;
+  color: #333;
+}
+
+/* Inputs */
+.field input {
+  padding: 8px 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+  transition: border-color 0.2s ease;
+}
+
+.field input:focus {
+  border-color: #d61f69;
+  outline: none;
+}
+
+/* Submit/Update button */
+form button {
+  background-color: #d61f69;
+  color: #fff;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 6px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+form button:hover {
+  background-color: #c2185b;
+}
