@@ -18,7 +18,8 @@ const authUser = async (req, res, next) => {
 
   try {
     // Verify the token using your JWT secret and extract the payload (_id)
-    const { _id } = jwt.verify(token, process.env.JWT_SECRET);
+    const JWT_SECRET = process.env.JWT_SECRET || "dev_super_secret_change_me";
+    const { _id } = jwt.verify(token, JWT_SECRET);
 
     // Use the _id from token to find the corresponding user in the database
     // `.select("_id")` ensures only the _id field is returned (secure)

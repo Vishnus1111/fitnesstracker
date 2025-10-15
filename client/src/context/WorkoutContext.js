@@ -1,25 +1,38 @@
 import { createContext, useState } from "react"
 import axios from "axios"
 import { useAuthContext } from "../Hooks/useAuthContext"
+import { useLogout } from "../Hooks/useLogout"
 export const Data = createContext()
 
 const WorkoutContext = ({ children }) => {
     //GET REQUEST 
     //state for getting data
     const { user } = useAuthContext()
+    const { logout } = useLogout()
     const [workouts, setWorkouts] = useState(null);
 
     //Get request function
     const getWorkouts = async () => {
-        const response = await axios.get('http://localhost:4000/api/Workouts', {
-            headers: {
-                "Authorization": `bearer ${user.token}`
+        if (!user?.token) return;
+        try {
+            const response = await axios.get('http://localhost:4000/api/Workouts', {
+                headers: {
+                    Authorization: `Bearer ${user.token}`
+                }
+            });
+            const data = response.data
+            setWorkouts(data)
+        } catch (err) {
+            const status = err?.response?.status
+            if (status === 401) {
+                // Token invalid/expired → log the user out gracefully
+                logout()
+                setWorkouts(null)
+            } else {
+                // Optional: surface other errors in console
+                console.error("Failed to load workouts:", err?.response?.data || err?.message)
             }
-        });
-        const data = response.data
-
-        setWorkouts(data)
-
+        }
     }
 
     //post request state
@@ -31,12 +44,23 @@ const WorkoutContext = ({ children }) => {
 
     //delete workout
     const deleteWorkout = async (_id) => {
-        const response = await axios.delete(`http://localhost:4000/api/Workouts/${_id}`,{
-            headers:{
-                Authorization: `Bearer ${user.token}`,
+        if (!user?.token) return;
+        try {
+            await axios.delete(`http://localhost:4000/api/Workouts/${_id}`,{
+                headers:{
+                    Authorization: `Bearer ${user.token}`,
+                }
+            })
+            getWorkouts();
+        } catch (err) {
+            const status = err?.response?.status
+            if (status === 401) {
+                logout()
+                setWorkouts(null)
+            } else {
+                console.error("Failed to delete workout:", err?.response?.data || err?.message)
             }
-        })
-        getWorkouts();
+        }
     }
 
 

@@ -1,4 +1,4 @@
-import { BrowserRouter as Router, Routes, Route,Navigate } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import {useAuthContext} from "./Hooks/useAuthContext"
 import Home from "./pages/Home/Home"
 import Navbar from './components/Navbar/Navbar';
@@ -13,9 +13,9 @@ function App() {
         <Navbar />
         {/* by declaing navbar here it will be available in each and every page we dont need to declare it again&again */}
         <Routes>
-          <Route path='/' element={user ? <Home /> : <Navigate to="/login" />}></Route>
-          <Route path='/login' element={!user ? <Login /> : <Navigate to="/"/>}></Route>
-          <Route path='/signup' element={!user ? <Signup /> : <Navigate to="/"/>}></Route>         
+          <Route path='/' element={user ? <Home /> : <Login />}></Route>
+          <Route path='/login' element={!user ? <Login /> : <Home />}></Route>
+          <Route path='/signup' element={!user ? <Signup /> : <Home />}></Route>         
         </Routes>
       </Router>
     </div>
